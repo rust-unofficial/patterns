@@ -61,8 +61,8 @@ the type system, there is little difference between the two. A collection owns
 its data if the only way to access each datum is via the collection and the
 collection is responsible for deleting the data (even in cases of shared
 ownership, some kind of borrowed view may be appropriate). If a collection owns
-its data, providing a borrowed view allows that data to be referenced multiple
-times.
+its data, providing a borrowed view is a convenient way to reference that data
+multiple times.
 
 Most smart pointers (e.g., `Foo<T>`) implement `Deref<Target=T>`. However,
 collections will usually dereference to a custom type. `[T]` and `str` have some
