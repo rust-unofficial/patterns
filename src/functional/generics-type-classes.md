@@ -8,22 +8,20 @@ many kinds of programming problems into "static typing" problems. This is one of
 the biggest wins of choosing a functional language, and is critical to many of
 Rust's compile time guarantees.
 
-A key part of this idea is the way generic types work. In C++ and Java, for
-example, generic types are a meta-programming construct for the compiler.
-`vector<int>` and `vector<char>` in C++ are just two different copies of the
-same boilerplate code for a `vector` type (known as a `template`) with two
-different types filled in.
+In Rust, `Vec<isize>` and `Vec<char>` are distinct types. C++ class template
+specializations such as `std::vector<int>` and `std::vector<char>` are also
+distinct types.
 
-In Rust, a generic type parameter creates what is known in functional languages
-as a "type class constraint", and each different parameter filled in by an end
-user *actually changes the type*. In other words, `Vec<isize>` and `Vec<char>`
-*are two different types*, which are recognized as distinct by all parts of the
-type system.
+Rust uses trait bounds to check which operations a generic definition can use.
+For example, a function with a bound `T: Clone` can call `clone` on a value of
+type `T`. An unconstrained C++ function template can also call a member on a
+value of a template parameter type. The compiler checks whether that member
+exists when the function template is instantiated for a concrete type.
 
-This is called **monomorphization**, where different types are created from
-**polymorphic** code. This special behavior requires `impl` blocks to specify
-generic parameters. Different values for the generic type cause different types,
-and different types can have different `impl` blocks.
+When compiling a Rust generic function, the compiler specializes it for the
+concrete types used by its callers. This is called **monomorphization**. An
+`impl` block can define methods for every instance of a generic type or for a
+particular choice of type arguments, as the example below illustrates.
 
 In object-oriented languages, classes can inherit behavior from their parents.
 However, this allows the attachment of not only additional behavior to
