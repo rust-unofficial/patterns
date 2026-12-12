@@ -30,27 +30,34 @@ We define a common trait which encapsulates our command with two operations
 
 ```rust
 pub trait Migration {
-    fn execute(&self) -> &str;
-    fn rollback(&self) -> &str;
+    fn execute(&self) -> String;
+    fn rollback(&self) -> String;
 }
 
-pub struct CreateTable;
+pub struct CreateTable {
+    table_name: String,
+}
+
 impl Migration for CreateTable {
-    fn execute(&self) -> &str {
-        "create table"
+    fn execute(&self) -> String {
+        format!("create table {}", self.table_name)
     }
-    fn rollback(&self) -> &str {
-        "drop table"
+    fn rollback(&self) -> String {
+        format!("drop table {}", self.table_name)
     }
 }
 
-pub struct AddField;
+pub struct AddField {
+    table_name: String,
+    field_name: String,
+}
+
 impl Migration for AddField {
-    fn execute(&self) -> &str {
-        "add field"
+    fn execute(&self) -> String {
+        format!("add field {} to {}", self.field_name, self.table_name)
     }
-    fn rollback(&self) -> &str {
-        "remove field"
+    fn rollback(&self) -> String {
+        format!("remove field {} from {}", self.field_name, self.table_name)
     }
 }
 
@@ -67,10 +74,10 @@ impl Schema {
         self.commands.push(cmd);
     }
 
-    fn execute(&self) -> Vec<&str> {
+    fn execute(&self) -> Vec<String> {
         self.commands.iter().map(|cmd| cmd.execute()).collect()
     }
-    fn rollback(&self) -> Vec<&str> {
+    fn rollback(&self) -> Vec<String> {
         self.commands
             .iter()
             .rev() // reverse iterator's direction
@@ -81,14 +88,36 @@ impl Schema {
 
 fn main() {
     let mut schema = Schema::new();
-
-    let cmd = Box::new(CreateTable);
-    schema.add_migration(cmd);
-    let cmd = Box::new(AddField);
-    schema.add_migration(cmd);
-
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    let cmd = CreateTable {
+        table_name: "users".to_string(),
+    };
+    schema.add_migration(Box::new(cmd));
+    let cmd = AddField {
+        table_name: "users".to_string(),
+        field_name: "name".to_string(),
+    };
+    schema.add_migration(Box::new(cmd));
+    let cmd = AddField {
+        table_name: "users".to_string(),
+        field_name: "password".to_string(),
+    };
+    schema.add_migration(Box::new(cmd));
+    assert_eq!(
+        vec![
+            "create table users",
+            "add field name to users",
+            "add field password to users"
+        ],
+        schema.execute()
+    );
+    assert_eq!(
+        vec![
+            "remove field password from users",
+            "remove field name from users",
+            "drop table users"
+        ],
+        schema.rollback()
+    );
 }
 ```
 
@@ -130,20 +159,46 @@ impl Schema {
     }
 }
 
-fn add_field() -> String {
-    "add field".to_string()
+fn add_name_field() -> String {
+    "add field name to users".to_string()
 }
 
-fn remove_field() -> String {
-    "remove field".to_string()
+fn add_password_field() -> String {
+    "add field password to users".to_string()
+}
+
+fn remove_name_field() -> String {
+    "remove field name from users".to_string()
+}
+
+fn remove_password_field() -> String {
+    "remove field password from users".to_string()
 }
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(|| "create table".to_string(), || "drop table".to_string());
-    schema.add_migration(add_field, remove_field);
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    schema.add_migration(
+        || "create table users".to_string(),
+        || "drop table users".to_string(),
+    );
+    schema.add_migration(add_name_field, remove_name_field);
+    schema.add_migration(add_password_field, remove_password_field);
+    assert_eq!(
+        vec![
+            "create table users",
+            "add field name to users",
+            "add field password to users"
+        ],
+        schema.execute()
+    );
+    assert_eq!(
+        vec![
+            "remove field password from users",
+            "remove field name from users",
+            "drop table users"
+        ],
+        schema.rollback()
+    );
 }
 ```
 
@@ -153,14 +208,14 @@ Finally, instead of defining a common command trait we could store each command
 implementing the `Fn` trait separately in vectors.
 
 ```rust
-type Migration<'a> = Box<dyn Fn() -> &'a str>;
+type Migration = Box<dyn Fn() -> String>;
 
-struct Schema<'a> {
-    executes: Vec<Migration<'a>>,
-    rollbacks: Vec<Migration<'a>>,
+struct Schema {
+    executes: Vec<Migration>,
+    rollbacks: Vec<Migration>,
 }
 
-impl<'a> Schema<'a> {
+impl Schema {
     fn new() -> Self {
         Self {
             executes: vec![],
@@ -169,34 +224,58 @@ impl<'a> Schema<'a> {
     }
     fn add_migration<E, R>(&mut self, execute: E, rollback: R)
     where
-        E: Fn() -> &'a str + 'static,
-        R: Fn() -> &'a str + 'static,
+        E: Fn() -> String + 'static,
+        R: Fn() -> String + 'static,
     {
         self.executes.push(Box::new(execute));
         self.rollbacks.push(Box::new(rollback));
     }
-    fn execute(&self) -> Vec<&str> {
+    fn execute(&self) -> Vec<String> {
         self.executes.iter().map(|cmd| cmd()).collect()
     }
-    fn rollback(&self) -> Vec<&str> {
+    fn rollback(&self) -> Vec<String> {
         self.rollbacks.iter().rev().map(|cmd| cmd()).collect()
     }
 }
 
-fn add_field() -> &'static str {
-    "add field"
+fn add_field(field_name: String, table_name: String) -> impl Fn() -> String + 'static {
+    move || format!("add field {} to {}", field_name, table_name)
 }
 
-fn remove_field() -> &'static str {
-    "remove field"
+fn remove_field(field_name: String, table_name: String) -> impl Fn() -> String + 'static {
+    move || format!("remove field {} from {}", field_name, table_name)
 }
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(|| "create table", || "drop table");
-    schema.add_migration(add_field, remove_field);
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    schema.add_migration(
+        || "create table users".to_string(),
+        || "drop table users".to_string(),
+    );
+    schema.add_migration(
+        add_field("name".to_string(), "users".to_string()),
+        remove_field("name".to_string(), "users".to_string()),
+    );
+    schema.add_migration(
+        add_field("password".to_string(), "users".to_string()),
+        remove_field("password".to_string(), "users".to_string()),
+    );
+    assert_eq!(
+        vec![
+            "create table users",
+            "add field name to users",
+            "add field password to users"
+        ],
+        schema.execute()
+    );
+    assert_eq!(
+        vec![
+            "remove field password from users",
+            "remove field name from users",
+            "drop table users"
+        ],
+        schema.rollback()
+    );
 }
 ```
 
