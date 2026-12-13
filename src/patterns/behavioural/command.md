@@ -35,31 +35,19 @@ pub trait Migration {
 }
 
 pub struct CreateTable {
-    table_name: String,
+    name: String,
 }
 
 impl Migration for CreateTable {
     fn execute(&self) -> String {
-        format!("create table {}", self.table_name)
+        format!("create {}", self.name)
     }
     fn rollback(&self) -> String {
-        format!("drop table {}", self.table_name)
+        format!("drop {}", self.name)
     }
 }
 
-pub struct AddField {
-    table_name: String,
-    field_name: String,
-}
-
-impl Migration for AddField {
-    fn execute(&self) -> String {
-        format!("add field {} to {}", self.field_name, self.table_name)
-    }
-    fn rollback(&self) -> String {
-        format!("remove field {} from {}", self.field_name, self.table_name)
-    }
-}
+// other Migrations here like AddField ...
 
 struct Schema {
     commands: Vec<Box<dyn Migration>>,
@@ -89,35 +77,15 @@ impl Schema {
 fn main() {
     let mut schema = Schema::new();
     let cmd = CreateTable {
-        table_name: "users".to_string(),
+        name: "users".to_string(),
     };
     schema.add_migration(Box::new(cmd));
-    let cmd = AddField {
-        table_name: "users".to_string(),
-        field_name: "name".to_string(),
+    let cmd = CreateTable {
+        name: "roles".to_string(),
     };
     schema.add_migration(Box::new(cmd));
-    let cmd = AddField {
-        table_name: "users".to_string(),
-        field_name: "password".to_string(),
-    };
-    schema.add_migration(Box::new(cmd));
-    assert_eq!(
-        vec![
-            "create table users",
-            "add field name to users",
-            "add field password to users"
-        ],
-        schema.execute()
-    );
-    assert_eq!(
-        vec![
-            "remove field password from users",
-            "remove field name from users",
-            "drop table users"
-        ],
-        schema.rollback()
-    );
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
@@ -159,46 +127,22 @@ impl Schema {
     }
 }
 
-fn add_name_field() -> String {
-    "add field name to users".to_string()
+fn add_roles_table() -> String {
+    "create roles".to_string()
 }
 
-fn add_password_field() -> String {
-    "add field password to users".to_string()
+fn remove_roles_table() -> String {
+    "drop roles".to_string()
 }
 
-fn remove_name_field() -> String {
-    "remove field name from users".to_string()
-}
-
-fn remove_password_field() -> String {
-    "remove field password from users".to_string()
-}
+// other functions here like add_user_name_field ...
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(
-        || "create table users".to_string(),
-        || "drop table users".to_string(),
-    );
-    schema.add_migration(add_name_field, remove_name_field);
-    schema.add_migration(add_password_field, remove_password_field);
-    assert_eq!(
-        vec![
-            "create table users",
-            "add field name to users",
-            "add field password to users"
-        ],
-        schema.execute()
-    );
-    assert_eq!(
-        vec![
-            "remove field password from users",
-            "remove field name from users",
-            "drop table users"
-        ],
-        schema.rollback()
-    );
+    schema.add_migration(|| "create users".to_string(), || "drop users".to_string());
+    schema.add_migration(add_roles_table, remove_roles_table);
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
@@ -238,44 +182,20 @@ impl Schema {
     }
 }
 
-fn add_field(field_name: String, table_name: String) -> impl Fn() -> String + 'static {
-    move || format!("add field {} to {}", field_name, table_name)
+fn add_table(name: &str) -> impl Fn() -> String {
+    move || format!("create {}", name)
 }
 
-fn remove_field(field_name: String, table_name: String) -> impl Fn() -> String + 'static {
-    move || format!("remove field {} from {}", field_name, table_name)
+fn remove_table(name: &str) -> impl Fn() -> String {
+    move || format!("drop {}", name)
 }
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(
-        || "create table users".to_string(),
-        || "drop table users".to_string(),
-    );
-    schema.add_migration(
-        add_field("name".to_string(), "users".to_string()),
-        remove_field("name".to_string(), "users".to_string()),
-    );
-    schema.add_migration(
-        add_field("password".to_string(), "users".to_string()),
-        remove_field("password".to_string(), "users".to_string()),
-    );
-    assert_eq!(
-        vec![
-            "create table users",
-            "add field name to users",
-            "add field password to users"
-        ],
-        schema.execute()
-    );
-    assert_eq!(
-        vec![
-            "remove field password from users",
-            "remove field name from users",
-            "drop table users"
-        ],
-        schema.rollback()
-    );
+    schema.add_migration(|| "create users".to_string(), || "drop users".to_string());
+    schema.add_migration(add_table("roles"), remove_table("roles"));
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
