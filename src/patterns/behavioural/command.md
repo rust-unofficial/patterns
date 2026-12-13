@@ -30,29 +30,24 @@ We define a common trait which encapsulates our command with two operations
 
 ```rust
 pub trait Migration {
-    fn execute(&self) -> &str;
-    fn rollback(&self) -> &str;
+    fn execute(&self) -> String;
+    fn rollback(&self) -> String;
 }
 
-pub struct CreateTable;
+pub struct CreateTable {
+    name: String,
+}
+
 impl Migration for CreateTable {
-    fn execute(&self) -> &str {
-        "create table"
+    fn execute(&self) -> String {
+        format!("create {}", self.name)
     }
-    fn rollback(&self) -> &str {
-        "drop table"
+    fn rollback(&self) -> String {
+        format!("drop {}", self.name)
     }
 }
 
-pub struct AddField;
-impl Migration for AddField {
-    fn execute(&self) -> &str {
-        "add field"
-    }
-    fn rollback(&self) -> &str {
-        "remove field"
-    }
-}
+// other Migrations here like AddField ...
 
 struct Schema {
     commands: Vec<Box<dyn Migration>>,
@@ -67,10 +62,10 @@ impl Schema {
         self.commands.push(cmd);
     }
 
-    fn execute(&self) -> Vec<&str> {
+    fn execute(&self) -> Vec<String> {
         self.commands.iter().map(|cmd| cmd.execute()).collect()
     }
-    fn rollback(&self) -> Vec<&str> {
+    fn rollback(&self) -> Vec<String> {
         self.commands
             .iter()
             .rev() // reverse iterator's direction
@@ -81,14 +76,16 @@ impl Schema {
 
 fn main() {
     let mut schema = Schema::new();
-
-    let cmd = Box::new(CreateTable);
-    schema.add_migration(cmd);
-    let cmd = Box::new(AddField);
-    schema.add_migration(cmd);
-
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    let cmd = CreateTable {
+        name: "users".to_string(),
+    };
+    schema.add_migration(Box::new(cmd));
+    let cmd = CreateTable {
+        name: "roles".to_string(),
+    };
+    schema.add_migration(Box::new(cmd));
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
@@ -130,20 +127,22 @@ impl Schema {
     }
 }
 
-fn add_field() -> String {
-    "add field".to_string()
+fn add_roles_table() -> String {
+    "create roles".to_string()
 }
 
-fn remove_field() -> String {
-    "remove field".to_string()
+fn remove_roles_table() -> String {
+    "drop roles".to_string()
 }
+
+// other functions here like add_user_name_field ...
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(|| "create table".to_string(), || "drop table".to_string());
-    schema.add_migration(add_field, remove_field);
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    schema.add_migration(|| "create users".to_string(), || "drop users".to_string());
+    schema.add_migration(add_roles_table, remove_roles_table);
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
@@ -153,14 +152,14 @@ Finally, instead of defining a common command trait we could store each command
 implementing the `Fn` trait separately in vectors.
 
 ```rust
-type Migration<'a> = Box<dyn Fn() -> &'a str>;
+type Migration = Box<dyn Fn() -> String>;
 
-struct Schema<'a> {
-    executes: Vec<Migration<'a>>,
-    rollbacks: Vec<Migration<'a>>,
+struct Schema {
+    executes: Vec<Migration>,
+    rollbacks: Vec<Migration>,
 }
 
-impl<'a> Schema<'a> {
+impl Schema {
     fn new() -> Self {
         Self {
             executes: vec![],
@@ -169,34 +168,34 @@ impl<'a> Schema<'a> {
     }
     fn add_migration<E, R>(&mut self, execute: E, rollback: R)
     where
-        E: Fn() -> &'a str + 'static,
-        R: Fn() -> &'a str + 'static,
+        E: Fn() -> String + 'static,
+        R: Fn() -> String + 'static,
     {
         self.executes.push(Box::new(execute));
         self.rollbacks.push(Box::new(rollback));
     }
-    fn execute(&self) -> Vec<&str> {
+    fn execute(&self) -> Vec<String> {
         self.executes.iter().map(|cmd| cmd()).collect()
     }
-    fn rollback(&self) -> Vec<&str> {
+    fn rollback(&self) -> Vec<String> {
         self.rollbacks.iter().rev().map(|cmd| cmd()).collect()
     }
 }
 
-fn add_field() -> &'static str {
-    "add field"
+fn add_table(name: &str) -> impl Fn() -> String {
+    move || format!("create {}", name)
 }
 
-fn remove_field() -> &'static str {
-    "remove field"
+fn remove_table(name: &str) -> impl Fn() -> String {
+    move || format!("drop {}", name)
 }
 
 fn main() {
     let mut schema = Schema::new();
-    schema.add_migration(|| "create table", || "drop table");
-    schema.add_migration(add_field, remove_field);
-    assert_eq!(vec!["create table", "add field"], schema.execute());
-    assert_eq!(vec!["remove field", "drop table"], schema.rollback());
+    schema.add_migration(|| "create users".to_string(), || "drop users".to_string());
+    schema.add_migration(add_table("roles"), remove_table("roles"));
+    assert_eq!(vec!["create users", "create roles"], schema.execute());
+    assert_eq!(vec!["drop roles", "drop users"], schema.rollback());
 }
 ```
 
