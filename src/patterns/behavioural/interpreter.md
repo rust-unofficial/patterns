@@ -4,8 +4,8 @@
 
 If a problem occurs very often and requires long and repetitive steps to solve
 it, then the problem instances might be expressed in a simple language and an
-interpreter object could solve it by interpreting the sentences written in this
-simple language.
+interpreter object could solve it by interpreting the sentences written in that
+language.
 
 Basically, for any kind of problems we define:
 
@@ -19,9 +19,8 @@ Basically, for any kind of problems we define:
 Our goal is to translate simple mathematical expressions into postfix
 expressions (or
 [Reverse Polish notation](https://en.wikipedia.org/wiki/Reverse_Polish_notation))
-For simplicity, our expressions consist of ten digits `0`, ..., `9` and two
-operations `+`, `-`. For example, the expression `2 + 4` is translated into
-`2 4 +`.
+Our expressions consist of ten digits `0`, ..., `9` and two operations `+`, `-`.
+For example, the expression `2 + 4` is translated into `2 4 +`.
 
 ## Context Free Grammar for our problem
 
@@ -49,9 +48,9 @@ more details please see
 
 ## Solution
 
-We simply implement a recursive descent parser. For simplicity's sake, the code
-panics when an expression is syntactically wrong (for example `2-34` or `2+5-`
-are wrong according to the grammar definition).
+We implement a recursive descent parser. For simplicity's sake, the code panics
+when an expression is syntactically wrong (for example `2-34` or `2+5-` are
+wrong according to the grammar definition).
 
 ```rust
 pub struct Interpreter<'a> {
