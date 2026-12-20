@@ -47,7 +47,8 @@ secured_password: ****************
 The primary motivation for newtypes is abstraction. It allows you to share
 implementation details between types while precisely controlling the interface.
 By using a newtype rather than exposing the implementation type as part of an
-API, it allows you to change implementation backwards compatibly.
+API, the inner type is not part of the promised contract and it's possible to
+change it without breaking backwards compatibility.
 
 Newtypes can be used for distinguishing units, e.g., wrapping `f64` to give
 distinguishable `Miles` and `Kilometres`.
