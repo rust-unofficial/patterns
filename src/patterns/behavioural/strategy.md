@@ -106,9 +106,9 @@ processing the result, i.e., `Formatter` and `format(...)`.
 
 ## Disadvantages
 
-For each strategy there must be implemented at least one module, so number of
-modules increases with number of strategies. If there are many strategies to
-choose from then users have to know how strategies differ from one another.
+If each strategy is implemented in a separate module, the number of modules
+increases with the number of strategies. If there are many strategies to choose
+from then users have to know how strategies differ from one another.
 
 ## Discussion
 
