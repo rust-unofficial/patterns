@@ -101,9 +101,12 @@ fn deref<'a>(&'a self) -> &'a T {
 }
 ```
 
-The returned reference to the resource has the same lifetime as `self` (`'a`).
-The borrow checker therefore ensures that the lifetime of the reference to `T`
-is shorter than the lifetime of `self`.
+Typically, lifetimes are used to prevent accessing freed memory. Here, the
+lifetime is a way to ensure that the resource can be accessed only while the
+mutex is locked. It works because this function declaration tells the borrow
+checker that when the reference to the mutex guard (`self`) becomes invalid, the
+reference to the resource becomes invalid too. This prevents access to the
+resource without the lock.
 
 Note that implementing `Deref` is not a core part of this pattern, it only makes
 using the guard object more ergonomic. Implementing a `get` method on the guard
