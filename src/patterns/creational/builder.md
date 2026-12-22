@@ -8,55 +8,62 @@ Construct an object with calls to a builder helper.
 
 ```rust
 #[derive(Debug, PartialEq)]
-pub struct Foo {
-    // Lots of complicated fields.
-    bar: String,
+pub struct Phone {
+    number: String,
+    code: String,
 }
 
-impl Foo {
-    // This method will help users to discover the builder
-    pub fn builder() -> FooBuilder {
-        FooBuilder::default()
+impl Phone {
+    pub fn builder(number: String) -> PhoneBuilder {
+        PhoneBuilder { number, code: None }
     }
 }
 
-#[derive(Default)]
-pub struct FooBuilder {
-    // Probably lots of optional fields.
-    bar: String,
+pub struct PhoneBuilder {
+    // required
+    number: String,
+    // optional, builder will provide default
+    code: Option<String>,
 }
 
-impl FooBuilder {
-    pub fn new(/* ... */) -> FooBuilder {
-        // Set the minimally required fields of Foo.
-        FooBuilder {
-            bar: String::from("X"),
-        }
-    }
-
-    pub fn name(mut self, bar: String) -> FooBuilder {
-        // Set the name on the builder itself, and return the builder by value.
-        self.bar = bar;
+impl PhoneBuilder {
+    pub fn code(mut self, code: String) -> PhoneBuilder {
+        self.code = Some(code);
         self
     }
 
     // If we can get away with not consuming the Builder here, that is an
-    // advantage. It means we can use the FooBuilder as a template for constructing
-    // many Foos.
-    pub fn build(self) -> Foo {
-        // Create a Foo from the FooBuilder, applying all settings in FooBuilder
-        // to Foo.
-        Foo { bar: self.bar }
+    // advantage. It means we can use the PhoneBuilder as a template for constructing
+    // many Phones.
+    pub fn build(self) -> Phone {
+        Phone {
+            number: self.number,
+            code: self.code.unwrap_or_else(|| String::from("1")),
+        }
     }
 }
 
 #[test]
 fn builder_test() {
-    let foo = Foo {
-        bar: String::from("Y"),
-    };
-    let foo_from_builder: Foo = FooBuilder::new().name(String::from("Y")).build();
-    assert_eq!(foo, foo_from_builder);
+    let phone = Phone::builder(String::from("555-0148")).build();
+    assert_eq!(
+        phone,
+        Phone {
+            code: String::from("1"),
+            number: String::from("555-0148"),
+        }
+    );
+
+    let phone = Phone::builder(String::from("523 592 533"))
+        .code(String::from("48"))
+        .build();
+    assert_eq!(
+        phone,
+        Phone {
+            code: String::from("48"),
+            number: String::from("523 592 533"),
+        }
+    );
 }
 ```
 
@@ -101,13 +108,15 @@ borrow checker makes this work naturally. This approach has the advantage that
 one can write code like
 
 ```rust,ignore
-let mut fb = FooBuilder::new();
-fb.a();
-fb.b();
-let f = fb.build();
+let mut builder = Phone::builder(String::from("123-456"));
+builder.code(String::from("22"));
+builder.foo(44);
+let phone = builder.build();
 ```
 
-as well as the `FooBuilder::new().a().b().build()` style.
+as well as the
+`Phone::builder(String::from("123-456")).code(String::from("22")).foo(44).build()`
+style.
 
 ## See also
 
