@@ -45,7 +45,7 @@ mod fold {
                 Stmt::Let(n, e) => Box::new(Stmt::Let(self.fold_name(n), self.fold_expr(e))),
             }
         }
-        fn fold_expr(&mut self, e: Box<Expr>) -> Box<Expr> { ... }
+        fn fold_expr(&mut self, e: Box<Expr>) -> Box<Expr> { /* ... */ }
     }
 }
 
