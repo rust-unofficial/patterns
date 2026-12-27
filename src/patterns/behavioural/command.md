@@ -94,11 +94,12 @@ fn main() {
 
 ## Approach: Using function pointers
 
-We could follow another approach by creating each individual command as a
-different function and store function pointers to invoke these functions later
-at a different time. Since function pointers implement all three traits `Fn`,
-`FnMut`, and `FnOnce` we could as well pass and store closures instead of
-function pointers.
+We can store a function pointer for each operation and call it later.
+Here `add_migration` expects two function pointers of type `fn() -> String`.
+Both named functions and non-capturing closures with this signature can
+coerce to that type. If `table` is a local variable, the closure
+`|| format!("create {table}")` captures it and cannot coerce to a function
+pointer.
 
 ```rust
 type FnPtr = fn() -> String;
@@ -202,14 +203,14 @@ fn main() {
 
 ## Discussion
 
-If our commands are small and may be defined as functions or passed as a closure
-then using function pointers might be preferable since it does not exploit
-dynamic dispatch. But if our command is a whole struct with a bunch of functions
-and variables defined as separated module then using trait objects would be more
-suitable. A case of application can be found in [`actix`](https://actix.rs/),
-which uses trait objects when it registers a handler function for routes. In
-case of using `Fn` trait objects we can create and use commands in the same way
-as we used in case of function pointers.
+Function pointers work well for commands that need no captured state.
+To store a closure that captures state, we can use an `Fn` trait object if
+the closure implements `Fn` and satisfies the required lifetime bounds.
+
+For a command represented by a struct with its own data and methods, a
+trait object like `Box<dyn Migration>` may be more suitable.
+[`actix`](https://actix.rs/), for example, uses trait objects to register
+route handlers.
 
 As performance, there is always a trade-off between performance and code
 simplicity and organisation. Static dispatch gives faster performance, while
