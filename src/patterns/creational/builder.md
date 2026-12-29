@@ -95,6 +95,11 @@ is a builder for
 [`Child`](https://doc.rust-lang.org/std/process/struct.Child.html) (a process).
 In these cases, the `T` and `TBuilder` naming pattern is not used.
 
+The final method can also have a name that describes the operation.
+`FooBuilder::build` just constructs a `Foo`, whereas
+[`Command::spawn`](https://doc.rust-lang.org/std/process/struct.Command.html#method.spawn)
+starts a process and returns a handle to the child on success.
+
 The example takes and returns the builder by value. It is often more ergonomic
 (and more efficient) to take and return the builder as a mutable reference. The
 borrow checker makes this work naturally. This approach has the advantage that
