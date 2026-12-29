@@ -14,30 +14,31 @@ guard object.
 Mutex guards are the classic example of this pattern from the std library (this
 is a simplified version of the real implementation):
 
-```rust,ignore
+```rust,no_run
 use std::ops::Deref;
 
 struct Foo {}
+# impl Foo { fn foo(&self) {} }
 
 struct Mutex<T> {
-    // We keep a reference to our data: T here.
+    data: T,
     //..
 }
 
 struct MutexGuard<'a, T: 'a> {
-    data: &'a T,
+    mutex: &'a Mutex<T>,
     //..
 }
 
 // Locking the mutex is explicit.
 impl<T> Mutex<T> {
-    fn lock(&self) -> MutexGuard<T> {
+    fn lock(&self) -> MutexGuard<'_, T> {
         // Lock the underlying OS mutex.
         //..
 
         // MutexGuard keeps a reference to self
         MutexGuard {
-            data: self,
+            mutex: self,
             //..
         }
     }
@@ -56,7 +57,7 @@ impl<'a, T> Deref for MutexGuard<'a, T> {
     type Target = T;
 
     fn deref(&self) -> &T {
-        self.data
+        &self.mutex.data
     }
 }
 
