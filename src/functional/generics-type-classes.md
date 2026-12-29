@@ -26,14 +26,13 @@ generic parameters. Different values for the generic type cause different types,
 and different types can have different `impl` blocks.
 
 In object-oriented languages, classes can inherit behavior from their parents.
-However, this allows the attachment of not only additional behavior to
-particular members of a type class, but extra behavior as well.
+In Rust, a generic `impl` can provide methods shared by all types that meet its
+bounds. A separate `impl` can add methods for a particular type argument.
 
-The nearest equivalent is the runtime polymorphism in Javascript and Python,
-where new members can be added to objects willy-nilly by any constructor.
-However, unlike those languages, all of Rust's additional methods can be type
-checked when they are used, because their generics are statically defined. That
-makes them more usable while remaining safe.
+For example, both NFS and BOOTP requests below have a `file_path()` method
+defined on `FileDownloadRequest<P>`. Only the NFS version has a `mount_point()`
+method, defined on `FileDownloadRequest<Nfs>`. The compiler can tell which
+methods are available from the type of the request.
 
 ## Example
 
@@ -202,7 +201,7 @@ fn main() {
 }
 ```
 
-They would get a syntax error. The type `FileDownloadRequest<Bootp>` does not
+They would get a type error. The type `FileDownloadRequest<Bootp>` does not
 implement `mount_point()`, only the type `FileDownloadRequest<Nfs>` does. And
 that is created by the NFS module, not the BOOTP module of course!
 
