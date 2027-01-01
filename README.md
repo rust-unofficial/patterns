@@ -20,12 +20,12 @@ the patterns, anti-patterns, and idioms that could be added.
 We suggest reading our [Contribution guide](./CONTRIBUTING.md) to get more
 information on how contributing to this repository works.
 
-## Building with mdbook
+## Building with mdBook
 
 This book is built with [mdbook](https://rust-lang.github.io/mdBook/). You can
 install it by running `cargo install mdbook`.
 
-### Additional dependencies
+### Additional Dependencies
 
 - `cargo install mdbook-last-changed` for date changes in the footer
 
@@ -46,7 +46,7 @@ sudo apt-get install -y texlive texlive-latex-extra texlive-luatex texlive-lang-
 curl -LsSf https://github.com/jgm/pandoc/releases/download/$PANDOC_VERSION/pandoc-$PANDOC_VERSION-linux-amd64.tar.gz | tar zxf -
 ```
 
-### Building the book
+### Building the Book
 
 If you want to build it locally you can run one of these two commands in the
 root directory of the repository:

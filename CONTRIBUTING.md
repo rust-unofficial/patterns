@@ -13,14 +13,14 @@ their own code.
 
 If you want to be part of this effort here are some ways you can participate:
 
-## Discussion board
+## Discussion Board
 
 If you have a question or an idea regarding certain content, but you want to
 have feedback of fellow community members, and you think it may not be
 appropriate to file an issue open a discussion in our
 [discussion board](https://github.com/rust-unofficial/patterns/discussions).
 
-## Writing a new article
+## Writing a New Article
 
 Before writing a new article please check in one of the following resources if
 there is an existing discussion or if someone is already working on that topic:
@@ -59,7 +59,7 @@ to the book.
 Please make `Draft Pull requests` early, so we can follow your progress and can
 give early feedback (see the following section).
 
-## Style guide
+## Style Guide
 
 In order to have a consistent style across the book, we suggest to:
 
@@ -71,12 +71,12 @@ In order to have a consistent style across the book, we suggest to:
   - Prefer full types name. For example `Option<T>` instead of `Option`.
   - Prefer line comments (`//`) over block comments (`/* */`) where applicable.
 
-## Check the article locally
+## Check the Article Locally
 
 Before submitting the PR launch the commands `mdbook build` to make sure that
 the book builds and `mdbook test` to make sure that code examples are correct.
 
-### Markdown lint
+### Markdown Lint
 
 To make sure the files comply with our Markdown style we use
 [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli). To spare

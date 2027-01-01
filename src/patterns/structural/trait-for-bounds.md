@@ -1,4 +1,4 @@
-# Use custom traits to avoid complex type bounds
+# Use Custom Traits to Avoid Complex Type Bounds
 
 ## Description
 

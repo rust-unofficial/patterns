@@ -23,7 +23,7 @@ For simplicity, our expressions consist of ten digits `0`, ..., `9` and two
 operations `+`, `-`. For example, the expression `2 + 4` is translated into
 `2 4 +`.
 
-## Context Free Grammar for our problem
+## Context Free Grammar for Our Problem
 
 Our task is translating infix expressions into postfix ones. Let's define a
 context free grammar for a set of infix expressions over `0`, ..., `9`, `+`, and
@@ -141,7 +141,7 @@ fn main() {
 }
 ```
 
-## See also
+## See Also
 
 - [Interpreter pattern](https://en.wikipedia.org/wiki/Interpreter_pattern)
 - [Context free grammar](https://en.wikipedia.org/wiki/Context-free_grammar)

@@ -5,7 +5,7 @@ We are utilizing
 up on how to *add* and *update* translations in
 [their repository](https://github.com/google/mdbook-i18n-helpers#creating-and-updating-translations)
 
-## External translations
+## External Translations
 
 - [简体中文](https://fomalhauthmj.github.io/patterns/)
 

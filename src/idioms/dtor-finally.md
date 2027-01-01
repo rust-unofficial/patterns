@@ -1,4 +1,4 @@
-# Finalisation in destructors
+# Finalisation in Destructors
 
 ## Description
 
@@ -90,6 +90,6 @@ that destructors are not absolutely guaranteed to run. It also means that you
 must take extra care in your destructors not to panic, since it could leave
 resources in an unexpected state.
 
-## See also
+## See Also
 
 [RAII guards](../patterns/behavioural/RAII.md).

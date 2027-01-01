@@ -1,4 +1,4 @@
-# A succinct name for the pattern
+# A Succinct Name for the Pattern
 
 ## Description
 
@@ -38,7 +38,7 @@ A deeper discussion about this pattern. You might want to cover how this is done
 in other languages, alternative approaches, why this is particularly nice in
 Rust, etc.
 
-## See also
+## See Also
 
 Related patterns (link to the pattern file). Versions of this pattern in other
 languages.

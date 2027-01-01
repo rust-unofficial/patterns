@@ -1,4 +1,4 @@
-# Easy doc initialization
+# Easy Doc Initialization
 
 ## Description
 

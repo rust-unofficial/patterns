@@ -18,6 +18,6 @@ is understandable.
 
 Tests are of vital importance during refactoring.
 
-## Small changes
+## Small Changes
 
 [DRY]: https://en.wikipedia.org/wiki/Don%27t_repeat_yourself

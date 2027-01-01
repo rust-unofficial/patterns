@@ -91,7 +91,7 @@ internal types. Users of our module shouldn't know that we implement `Foo` by
 using a `Bar`, but what we're really hiding here is the types `T1` and `T2`, and
 how they are used with `Bar`.
 
-## See also
+## See Also
 
 - [Advanced Types in the book](https://doc.rust-lang.org/book/ch19-04-advanced-types.html?highlight=newtype#using-the-newtype-pattern-for-type-safety-and-abstraction)
 - [Newtypes in Haskell](https://wiki.haskell.org/Newtype)

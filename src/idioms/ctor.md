@@ -98,7 +98,7 @@ arguments, then it should, even if it is functionally identical to default.
 can now be used where a `Default` implementation is required, most prominently,
 any of the [`*or_default` functions in the standard library][std-or-default].
 
-## See also
+## See Also
 
 - The [default idiom](default.md) for a more in-depth description of the
   `Default` trait.

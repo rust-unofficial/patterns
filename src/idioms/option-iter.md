@@ -44,7 +44,7 @@ Also, since `Option` implements `IntoIterator`, it's possible to iterate over it
 using a `for` loop. This is equivalent to matching it with `if let Some(..)`,
 and in most cases you should prefer the latter.
 
-## See also
+## See Also
 
 - [`std::iter::once`](https://doc.rust-lang.org/std/iter/fn.once.html) is an
   iterator which yields exactly one element. It's a more readable alternative to

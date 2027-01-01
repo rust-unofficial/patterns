@@ -233,7 +233,7 @@ improve in the future.
   [Strategy Pattern](../patterns/behavioural/strategy.md) is better used
   instead.
 
-## See also
+## See Also
 
 This pattern is used throughout the standard library:
 

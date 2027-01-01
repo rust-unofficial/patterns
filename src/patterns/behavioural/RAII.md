@@ -1,4 +1,4 @@
-# RAII with guards
+# RAII with Guards
 
 ## Description
 
@@ -109,7 +109,7 @@ Note that implementing `Deref` is not a core part of this pattern, it only makes
 using the guard object more ergonomic. Implementing a `get` method on the guard
 works just as well.
 
-## See also
+## See Also
 
 [Finalisation in destructors idiom](../../idioms/dtor-finally.md)
 

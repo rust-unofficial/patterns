@@ -1,4 +1,4 @@
-# `Deref` polymorphism
+# `Deref` Polymorphism
 
 ## Description
 
@@ -121,7 +121,7 @@ operator is a case where the ergonomics strongly favour an implicit mechanism,
 but the intention is that this is limited to degrees of indirection, not
 conversion between arbitrary types.
 
-## See also
+## See Also
 
 - [Collections are smart pointers idiom](../idioms/deref.md).
 - Delegation crates for less boilerplate like

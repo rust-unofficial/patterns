@@ -1,4 +1,4 @@
-# Clone to satisfy the borrow checker
+# Clone to Satisfy the Borrow Checker
 
 ## Description
 
@@ -62,7 +62,7 @@ not.
 Also be sure to always run `cargo clippy` in your project, which will detect
 some cases in which `.clone()` is not necessary.
 
-## See also
+## See Also
 
 - [`mem::{take(_), replace(_)}` to keep owned values in changed enums](../idioms/mem-replace.md)
 - [`Rc<T>` documentation, which handles .clone() intelligently](http://doc.rust-lang.org/std/rc/)

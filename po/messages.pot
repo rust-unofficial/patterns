@@ -29,7 +29,7 @@ msgid "Idioms"
 msgstr ""
 
 #: src/SUMMARY.md:6 src/idioms/coercion-arguments.md:1
-msgid "Use borrowed types for arguments"
+msgid "Use Borrowed Types for Arguments"
 msgstr ""
 
 #: src/SUMMARY.md:7
@@ -45,10 +45,12 @@ msgid "The Default Trait"
 msgstr ""
 
 #: src/SUMMARY.md:10
+#: src/idioms/deref.md:1
 msgid "Collections Are Smart Pointers"
 msgstr ""
 
 #: src/SUMMARY.md:11
+#: src/idioms/dtor-finally.md:1
 msgid "Finalisation in Destructors"
 msgstr ""
 
@@ -61,7 +63,7 @@ msgid "On-Stack Dynamic Dispatch"
 msgstr ""
 
 #: src/SUMMARY.md:14 src/SUMMARY.md:40
-msgid "Foreign function interface (FFI)"
+msgid "Foreign Function Interface (FFI)"
 msgstr ""
 
 #: src/SUMMARY.md:15
@@ -81,26 +83,28 @@ msgid "Iterating over an Option"
 msgstr ""
 
 #: src/SUMMARY.md:19
+#: src/idioms/pass-var-to-closure.md:1
 msgid "Pass Variables to Closure"
 msgstr ""
 
 #: src/SUMMARY.md:20
-msgid "Privacy For Extensibility"
+msgid "Privacy for Extensibility"
 msgstr ""
 
 #: src/SUMMARY.md:21 src/idioms/rustdoc-init.md:1
-msgid "Easy doc initialization"
+msgid "Easy Doc Initialization"
 msgstr ""
 
 #: src/SUMMARY.md:22 src/idioms/temporary-mutability.md:1
-msgid "Temporary mutability"
+msgid "Temporary Mutability"
 msgstr ""
 
 #: src/SUMMARY.md:23
-msgid "Return consumed arg on error"
+msgid "Return Consumed Arg on Error"
 msgstr ""
 
 #: src/SUMMARY.md:25 src/patterns/index.md:1
+#: src/intro.md:13
 msgid "Design Patterns"
 msgstr ""
 
@@ -153,11 +157,12 @@ msgid "Compose Structs"
 msgstr ""
 
 #: src/SUMMARY.md:38
+#: src/patterns/structural/small-crates.md:1
 msgid "Prefer Small Crates"
 msgstr ""
 
 #: src/SUMMARY.md:39 src/patterns/structural/unsafe-mods.md:1
-msgid "Contain unsafety in small modules"
+msgid "Contain Unsafety in Small Modules"
 msgstr ""
 
 #: src/SUMMARY.md:41 src/patterns/ffi/export.md:1
@@ -173,7 +178,7 @@ msgid "Anti-patterns"
 msgstr ""
 
 #: src/SUMMARY.md:45 src/anti_patterns/borrow_clone.md:1
-msgid "Clone to satisfy the borrow checker"
+msgid "Clone to Satisfy the Borrow Checker"
 msgstr ""
 
 #: src/SUMMARY.md:46
@@ -189,7 +194,7 @@ msgid "Functional Programming"
 msgstr ""
 
 #: src/SUMMARY.md:50 src/functional/paradigms.md:1
-msgid "Programming paradigms"
+msgid "Programming Paradigms"
 msgstr ""
 
 #: src/SUMMARY.md:51 src/functional/generics-type-classes.md:1
@@ -201,11 +206,12 @@ msgid "Functional Optics"
 msgstr ""
 
 #: src/SUMMARY.md:54
+#: src/additional_resources/index.md:1
 msgid "Additional Resources"
 msgstr ""
 
 #: src/SUMMARY.md:55 src/additional_resources/design-principles.md:1
-msgid "Design principles"
+msgid "Design Principles"
 msgstr ""
 
 #: src/intro.md:3
@@ -227,10 +233,6 @@ msgstr ""
 msgid ""
 "**2024-03-17**: You can now download the book in PDF format from [this "
 "link](https://rust-unofficial.github.io/patterns/rust-design-patterns.pdf)."
-msgstr ""
-
-#: src/intro.md:13
-msgid "Design patterns"
 msgstr ""
 
 #: src/intro.md:15
@@ -259,7 +261,7 @@ msgid ""
 msgstr ""
 
 #: src/intro.md:30 src/patterns/index.md:14
-msgid "Design patterns in Rust"
+msgid "Design Patterns in Rust"
 msgstr ""
 
 #: src/intro.md:32
@@ -306,7 +308,7 @@ msgid ""
 msgstr ""
 
 #: src/translations.md:8
-msgid "External translations"
+msgid "External Translations"
 msgstr ""
 
 #: src/translations.md:10
@@ -545,7 +547,8 @@ msgstr ""
 #: src/patterns/structural/unsafe-mods.md:33
 #: src/anti_patterns/borrow_clone.md:65 src/anti_patterns/deny-warnings.md:101
 #: src/anti_patterns/deref.md:124 src/functional/generics-type-classes.md:236
-msgid "See also"
+#: src/functional/optics.md:492
+msgid "See Also"
 msgstr ""
 
 #: src/idioms/coercion-arguments.md:134
@@ -569,7 +572,7 @@ msgid ""
 msgstr ""
 
 #: src/idioms/concat-format.md:1
-msgid "Concatenating strings with `format!`"
+msgid "Concatenating Strings with `format!`"
 msgstr ""
 
 #: src/idioms/concat-format.md:5
@@ -840,10 +843,6 @@ msgstr ""
 msgid "[`derive(new)`](https://crates.io/crates/derive-new/)"
 msgstr ""
 
-#: src/idioms/deref.md:1
-msgid "Collections are smart pointers"
-msgstr ""
-
 #: src/idioms/deref.md:5
 msgid ""
 "Use the [`Deref`](https://doc.rust-lang.org/std/ops/trait.Deref.html) trait "
@@ -960,10 +959,6 @@ msgstr ""
 msgid ""
 "[Documentation for `Deref` "
 "trait](https://doc.rust-lang.org/std/ops/trait.Deref.html)."
-msgstr ""
-
-#: src/idioms/dtor-finally.md:1
-msgid "Finalisation in destructors"
 msgstr ""
 
 #: src/idioms/dtor-finally.md:5
@@ -1083,7 +1078,7 @@ msgid "[RAII guards](../patterns/behavioural/RAII.md)."
 msgstr ""
 
 #: src/idioms/mem-replace.md:1
-msgid "`mem::{take(_), replace(_)}` to keep owned values in changed enums"
+msgid "`mem::{take(_), replace(_)}` to Keep Owned Values in Changed Enums"
 msgstr ""
 
 #: src/idioms/mem-replace.md:5
@@ -1790,10 +1785,6 @@ msgid ""
 "`Option<T>`](https://doc.rust-lang.org/std/option/enum.Option.html)"
 msgstr ""
 
-#: src/idioms/pass-var-to-closure.md:1
-msgid "Pass variables to closure"
-msgstr ""
-
 #: src/idioms/pass-var-to-closure.md:5
 msgid ""
 "By default, closures capture their environment by borrowing. Or you can use "
@@ -1844,7 +1835,7 @@ msgid "Additional indentation of the closure body."
 msgstr ""
 
 #: src/idioms/priv-extend.md:1
-msgid "`#[non_exhaustive]` and private fields for extensibility"
+msgid "`#[non_exhaustive]` and Private Fields for Extensibility"
 msgstr ""
 
 #: src/idioms/priv-extend.md:5
@@ -1909,7 +1900,7 @@ msgid "\"it's a new variant\""
 msgstr ""
 
 #: src/idioms/priv-extend.md:60
-msgid "Alternative: `Private fields` for structs"
+msgid "Alternative: `Private fields` for Structs"
 msgstr ""
 
 #: src/idioms/priv-extend.md:62
@@ -2128,7 +2119,7 @@ msgid ""
 msgstr ""
 
 #: src/idioms/return-consumed-arg-on-error.md:1
-msgid "Return consumed argument on error"
+msgid "Return Consumed Argument on Error"
 msgstr ""
 
 #: src/idioms/return-consumed-arg-on-error.md:5
@@ -2272,7 +2263,7 @@ msgid ""
 msgstr ""
 
 #: src/patterns/behavioural/command.md:26
-msgid "Approach: Using trait objects"
+msgid "Approach: Using Trait Objects"
 msgstr ""
 
 #: src/patterns/behavioural/command.md:28
@@ -2322,7 +2313,7 @@ msgid "// reverse iterator's direction\n"
 msgstr ""
 
 #: src/patterns/behavioural/command.md:95
-msgid "Approach: Using function pointers"
+msgid "Approach: Using Function Pointers"
 msgstr ""
 
 #: src/patterns/behavioural/command.md:97
@@ -2335,7 +2326,7 @@ msgid ""
 msgstr ""
 
 #: src/patterns/behavioural/command.md:150
-msgid "Approach: Using `Fn` trait objects"
+msgid "Approach: Using `Fn` Trait Objects"
 msgstr ""
 
 #: src/patterns/behavioural/command.md:152
@@ -2411,7 +2402,7 @@ msgid ""
 msgstr ""
 
 #: src/patterns/behavioural/interpreter.md:26
-msgid "Context Free Grammar for our problem"
+msgid "Context Free Grammar for Our Problem"
 msgstr ""
 
 #: src/patterns/behavioural/interpreter.md:28
@@ -2672,7 +2663,7 @@ msgid ""
 msgstr ""
 
 #: src/patterns/behavioural/RAII.md:1
-msgid "RAII with guards"
+msgid "RAII with Guards"
 msgstr ""
 
 #: src/patterns/behavioural/RAII.md:5
@@ -3380,7 +3371,7 @@ msgid ""
 msgstr ""
 
 #: src/patterns/structural/compose-structs.md:1
-msgid "Struct decomposition for independent borrowing"
+msgid "Struct Decomposition for Independent Borrowing"
 msgstr ""
 
 #: src/patterns/structural/compose-structs.md:5
@@ -3520,10 +3511,6 @@ msgid ""
 "independently of each other. In the example, the borrow checker knows that "
 "`a.b` and `a.c` are distinct and can be borrowed independently, it does not "
 "try to borrow all of `a`, which would make this pattern useless."
-msgstr ""
-
-#: src/patterns/structural/small-crates.md:1
-msgid "Prefer small crates"
 msgstr ""
 
 #: src/patterns/structural/small-crates.md:5
@@ -4486,7 +4473,7 @@ msgid ""
 msgstr ""
 
 #: src/anti_patterns/deref.md:1
-msgid "`Deref` polymorphism"
+msgid "`Deref` Polymorphism"
 msgstr ""
 
 #: src/anti_patterns/deref.md:5
@@ -5634,10 +5621,6 @@ msgid ""
 "following section."
 msgstr ""
 
-#: src/functional/optics.md:492
-msgid "See Also"
-msgstr ""
-
 #: src/functional/optics.md:494
 msgid ""
 "[lens-rs crate](https://crates.io/crates/lens-rs) for a pre-built lenses "
@@ -5691,10 +5674,6 @@ msgid ""
 "Wikipedia](https://en.wikipedia.org/wiki/Concordance_(publishing))"
 msgstr ""
 
-#: src/additional_resources/index.md:1
-msgid "Additional resources"
-msgstr ""
-
 #: src/additional_resources/index.md:3
 msgid "A collection of complementary helpful content"
 msgstr ""
@@ -5731,7 +5710,7 @@ msgid "[The Rust API Guidelines](https://rust-lang.github.io/api-guidelines)"
 msgstr ""
 
 #: src/additional_resources/design-principles.md:3
-msgid "A brief overview over common design principles"
+msgid "A Brief Overview over Common Design Principles"
 msgstr ""
 
 #: src/additional_resources/design-principles.md:7
@@ -5805,7 +5784,7 @@ msgid ""
 msgstr ""
 
 #: src/additional_resources/design-principles.md:37
-msgid "[KISS principle](https://en.wikipedia.org/wiki/KISS_principle)"
+msgid "[KISS Principle](https://en.wikipedia.org/wiki/KISS_principle)"
 msgstr ""
 
 #: src/additional_resources/design-principles.md:39

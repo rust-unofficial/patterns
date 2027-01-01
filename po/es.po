@@ -29,7 +29,7 @@ msgstr "Modismos"
 
 #: src\SUMMARY.md:6
 #, fuzzy
-msgid "Use borrowed types for arguments"
+msgid "Use Borrowed Types for Arguments"
 msgstr "Usar tipos prestados para argumentos"
 
 #: src\SUMMARY.md:7
@@ -69,7 +69,7 @@ msgstr "Despacho dinámico en pila"
 
 #: src\SUMMARY.md:14 src\SUMMARY.md:40
 #, fuzzy
-msgid "Foreign function interface (FFI)"
+msgid "Foreign Function Interface (FFI)"
 msgstr "Interfaz de función externa (FFI)"
 
 #: src\SUMMARY.md:15
@@ -99,22 +99,22 @@ msgstr "Pasar variables al cierre"
 
 #: src\SUMMARY.md:20
 #, fuzzy
-msgid "Privacy For Extensibility"
+msgid "Privacy for Extensibility"
 msgstr "Privacidad para extensibilidad"
 
 #: src\SUMMARY.md:21
 #, fuzzy
-msgid "Easy doc initialization"
+msgid "Easy Doc Initialization"
 msgstr "Fácil inicialización de documentos"
 
 #: src\SUMMARY.md:22
 #, fuzzy
-msgid "Temporary mutability"
+msgid "Temporary Mutability"
 msgstr "Mutabilidad temporal"
 
 #: src\SUMMARY.md:23
 #, fuzzy
-msgid "Return consumed arg on error"
+msgid "Return Consumed Arg on Error"
 msgstr "Devolver argumento consumido en caso de error"
 
 #: src\SUMMARY.md:25
@@ -189,7 +189,7 @@ msgstr "Preferir cajas pequeñas"
 
 #: src\SUMMARY.md:39
 #, fuzzy
-msgid "Contain unsafety in small modules"
+msgid "Contain Unsafety in Small Modules"
 msgstr "Contener la inseguridad en pequeños módulos"
 
 #: src\SUMMARY.md:41
@@ -209,7 +209,7 @@ msgstr "Anti-patrones"
 
 #: src\SUMMARY.md:45
 #, fuzzy
-msgid "Clone to satisfy the borrow checker"
+msgid "Clone to Satisfy the Borrow Checker"
 msgstr "Clonar para satisfacer el verificador de préstamo"
 
 #: src\SUMMARY.md:46
@@ -229,7 +229,7 @@ msgstr "Programación funcional"
 
 #: src\SUMMARY.md:50
 #, fuzzy
-msgid "Programming paradigms"
+msgid "Programming Paradigms"
 msgstr "Paradigmas de programación"
 
 #: src\SUMMARY.md:51
@@ -249,7 +249,7 @@ msgstr "Recursos adicionales"
 
 #: src\SUMMARY.md:55
 #, fuzzy
-msgid "Design principles"
+msgid "Design Principles"
 msgstr "Criterios de diseño"
 
 #: src\intro.md:1

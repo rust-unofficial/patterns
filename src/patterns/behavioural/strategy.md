@@ -175,7 +175,7 @@ fn main() {
 }
 ```
 
-## See also
+## See Also
 
 - [Strategy Pattern](https://en.wikipedia.org/wiki/Strategy_pattern)
 - [Dependency Injection](https://en.wikipedia.org/wiki/Dependency_injection)

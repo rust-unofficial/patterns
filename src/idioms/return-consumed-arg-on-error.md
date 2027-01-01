@@ -1,4 +1,4 @@
-# Return consumed argument on error
+# Return Consumed Argument on Error
 
 ## Description
 

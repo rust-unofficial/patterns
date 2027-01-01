@@ -1,4 +1,4 @@
-# `mem::{take(_), replace(_)}` to keep owned values in changed enums
+# `mem::{take(_), replace(_)}` to Keep Owned Values in Changed Enums
 
 ## Description
 
@@ -113,7 +113,7 @@ However, in Rust, we have to do a little more work to do this. An owned value
 may only have one owner, so to take it out, we need to put something back in –
 like Indiana Jones, replacing the artifact with a bag of sand.
 
-## See also
+## See Also
 
 This gets rid of the
 [Clone to satisfy the borrow checker](../anti_patterns/borrow_clone.md)

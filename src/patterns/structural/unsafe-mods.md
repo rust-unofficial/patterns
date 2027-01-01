@@ -1,4 +1,4 @@
-# Contain unsafety in small modules
+# Contain Unsafety in Small Modules
 
 ## Description
 
@@ -30,6 +30,6 @@ benefits.
   a `String`, in which case the onus is on them to guarantee the validity of the
   contents.
 
-## See also
+## See Also
 
 - [Ralf Jung's Blog about invariants in unsafe code](https://www.ralfj.de/blog/2018/08/22/two-kinds-of-invariants.html)

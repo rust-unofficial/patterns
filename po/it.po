@@ -29,7 +29,7 @@ msgstr "Idiomi"
 
 #: src\SUMMARY.md:6
 #, fuzzy
-msgid "Use borrowed types for arguments"
+msgid "Use Borrowed Types for Arguments"
 msgstr "Usa i tipi presi in prestito per gli argomenti"
 
 #: src\SUMMARY.md:7
@@ -69,7 +69,7 @@ msgstr "Invio dinamico in pila"
 
 #: src\SUMMARY.md:14 src\SUMMARY.md:40
 #, fuzzy
-msgid "Foreign function interface (FFI)"
+msgid "Foreign Function Interface (FFI)"
 msgstr "Interfaccia per funzioni estere (FFI)"
 
 #: src\SUMMARY.md:15
@@ -99,22 +99,22 @@ msgstr "Passa le variabili alla chiusura"
 
 #: src\SUMMARY.md:20
 #, fuzzy
-msgid "Privacy For Extensibility"
+msgid "Privacy for Extensibility"
 msgstr "Privacy per l'estensibilità"
 
 #: src\SUMMARY.md:21
 #, fuzzy
-msgid "Easy doc initialization"
+msgid "Easy Doc Initialization"
 msgstr "Facile inizializzazione dei documenti"
 
 #: src\SUMMARY.md:22
 #, fuzzy
-msgid "Temporary mutability"
+msgid "Temporary Mutability"
 msgstr "Mutabilità temporanea"
 
 #: src\SUMMARY.md:23
 #, fuzzy
-msgid "Return consumed arg on error"
+msgid "Return Consumed Arg on Error"
 msgstr "Restituisce l'argomento consumato in caso di errore"
 
 #: src\SUMMARY.md:25
@@ -189,7 +189,7 @@ msgstr "Preferisci casse piccole"
 
 #: src\SUMMARY.md:39
 #, fuzzy
-msgid "Contain unsafety in small modules"
+msgid "Contain Unsafety in Small Modules"
 msgstr "Contenere l'insicurezza in piccoli moduli"
 
 #: src\SUMMARY.md:41
@@ -209,7 +209,7 @@ msgstr "Anti-modelli"
 
 #: src\SUMMARY.md:45
 #, fuzzy
-msgid "Clone to satisfy the borrow checker"
+msgid "Clone to Satisfy the Borrow Checker"
 msgstr "Clona per soddisfare il controllore del prestito"
 
 #: src\SUMMARY.md:46
@@ -229,7 +229,7 @@ msgstr "Programmazione funzionale"
 
 #: src\SUMMARY.md:50
 #, fuzzy
-msgid "Programming paradigms"
+msgid "Programming Paradigms"
 msgstr "Paradigmi di programmazione"
 
 #: src\SUMMARY.md:51
@@ -249,7 +249,7 @@ msgstr "Risorse addizionali"
 
 #: src\SUMMARY.md:55
 #, fuzzy
-msgid "Design principles"
+msgid "Design Principles"
 msgstr "Principi di progettazione"
 
 #: src\intro.md:1
