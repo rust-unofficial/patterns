@@ -1,4 +1,4 @@
-# Additional resources
+# Additional Resources
 
 A collection of complementary helpful content
 

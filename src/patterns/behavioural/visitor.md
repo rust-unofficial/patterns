@@ -105,7 +105,7 @@ pub fn walk_expr(visitor: &mut Visitor, e: &Expr) {
 In other languages (e.g., Java) it is common for data to have an `accept` method
 which performs the same duty.
 
-## See also
+## See Also
 
 The visitor pattern is a common pattern in most OO languages.
 

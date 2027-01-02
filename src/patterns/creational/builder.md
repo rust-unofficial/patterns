@@ -109,7 +109,7 @@ let f = fb.build();
 
 as well as the `FooBuilder::new().a().b().build()` style.
 
-## See also
+## See Also
 
 - [Description in the style guide](https://web.archive.org/web/20210104103100/https://doc.rust-lang.org/1.12.0/style/ownership/builders.html)
 - [derive_builder](https://crates.io/crates/derive_builder), a crate for

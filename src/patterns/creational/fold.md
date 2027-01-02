@@ -106,7 +106,7 @@ the original data structure, and we don't need to clone unchanged nodes.
 However, they are less ergonomic to use and mean that the data structures cannot
 be mutable.
 
-## See also
+## See Also
 
 Iterators have a `fold` method, however this folds a data structure into a
 value, rather than into a new data structure. An iterator's `map` is more like

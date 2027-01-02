@@ -1,4 +1,4 @@
-# Struct decomposition for independent borrowing
+# Struct Decomposition for Independent Borrowing
 
 ## Description
 

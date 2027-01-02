@@ -1,4 +1,4 @@
-# Concatenating strings with `format!`
+# Concatenating Strings with `format!`
 
 ## Description
 

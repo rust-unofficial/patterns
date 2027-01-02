@@ -23,7 +23,7 @@ and `remove field`. When a user invokes a database migration operation then each
 command is executed in the defined order, and when the user invokes the rollback
 operation then the whole set of commands is invoked in reverse order.
 
-## Approach: Using trait objects
+## Approach: Using Trait Objects
 
 We define a common trait which encapsulates our command with two operations
 `execute` and `rollback`. All command `structs` must implement this trait.
@@ -92,7 +92,7 @@ fn main() {
 }
 ```
 
-## Approach: Using function pointers
+## Approach: Using Function Pointers
 
 We could follow another approach by creating each individual command as a
 different function and store function pointers to invoke these functions later
@@ -147,7 +147,7 @@ fn main() {
 }
 ```
 
-## Approach: Using `Fn` trait objects
+## Approach: Using `Fn` Trait Objects
 
 Finally, instead of defining a common command trait we could store each command
 implementing the `Fn` trait separately in vectors.
@@ -215,7 +215,7 @@ As performance, there is always a trade-off between performance and code
 simplicity and organisation. Static dispatch gives faster performance, while
 dynamic dispatch provides flexibility when we structure our application.
 
-## See also
+## See Also
 
 - [Command pattern](https://en.wikipedia.org/wiki/Command_pattern)
 

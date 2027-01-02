@@ -98,7 +98,7 @@ Some may also want to add `missing-copy-implementations` to their list.
 Note that we explicitly did not add the `deprecated` lint, as it is fairly
 certain that there will be more deprecated APIs in the future.
 
-## See also
+## See Also
 
 - [A collection of all clippy lints](https://rust-lang.github.io/rust-clippy/master)
 - [deprecate attribute] documentation

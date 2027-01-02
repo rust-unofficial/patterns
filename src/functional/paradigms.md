@@ -1,4 +1,4 @@
-# Programming paradigms
+# Programming Paradigms
 
 One of the biggest hurdles to understanding functional programs when coming from
 an imperative background is the shift in thinking. Imperative programs describe

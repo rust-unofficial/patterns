@@ -1,4 +1,4 @@
-# Use borrowed types for arguments
+# Use Borrowed Types for Arguments
 
 ## Description
 
@@ -129,7 +129,7 @@ argument type `&String`. This is because string slices are a `&str` and not a
 is not implicit, whereas converting from `String` to `&str` is cheap and
 implicit.
 
-## See also
+## See Also
 
 - [Rust Language Reference on Type Coercions](https://doc.rust-lang.org/reference/type-coercions.html)
 - For more discussion on how to handle `String` and `&str` see

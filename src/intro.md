@@ -12,7 +12,7 @@ If you are interested in contributing to this book, check out the
 - **2024-03-17**: You can now download the
   [book in PDF format](https://rust-unofficial.github.io/patterns/rust-design-patterns.pdf).
 
-## Design patterns
+## Design Patterns
 
 In software development, we often come across problems that share similarities
 regardless of the environment they appear in. Although the implementation
@@ -29,7 +29,7 @@ Keep in mind: Each pattern comes with its own set of trade-offs. It's crucial to
 focus on why you choose a particular pattern rather than just on how to
 implement it.[^1]
 
-## Design patterns in Rust
+## Design Patterns in Rust
 
 Rust is not object-oriented, and the combination of all its characteristics,
 such as functional elements, a strong type system, and the borrow checker, makes

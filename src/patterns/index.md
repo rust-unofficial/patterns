@@ -11,7 +11,7 @@ If overused, design patterns can add unnecessary complexity to programs.
 However, they are a great way to share intermediate and advanced level knowledge
 about a programming language.
 
-## Design patterns in Rust
+## Design Patterns in Rust
 
 Rust has many unique features. These features give us great benefit by removing
 whole classes of problems. Some of them are also patterns that are *unique* to

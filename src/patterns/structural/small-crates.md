@@ -1,4 +1,4 @@
-# Prefer small crates
+# Prefer Small Crates
 
 ## Description
 
@@ -42,6 +42,6 @@ query the number of CPUs on a machine.
 The [`ref_slice`](https://crates.io/crates/ref_slice) crate provides functions
 for converting `&T` to `&[T]`. (Historical example)
 
-## See also
+## See Also
 
 - [crates.io: The Rust community crate host](https://crates.io/)

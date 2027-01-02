@@ -77,7 +77,7 @@ We still have a place for each value (even if that place is temporary), the
 compiler knows the size of each value and each borrowed value outlives all
 references borrowed from it.
 
-## See also
+## See Also
 
 - [Finalisation in destructors](dtor-finally.md) and
   [RAII guards](../patterns/behavioural/RAII.md) can benefit from tight control

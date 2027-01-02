@@ -55,7 +55,7 @@ fn main() {
 }
 ```
 
-## See also
+## See Also
 
 - The [constructor] idiom is another way to generate instances that may or may
   not be "default"

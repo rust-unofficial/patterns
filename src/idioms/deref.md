@@ -1,4 +1,4 @@
-# Collections are smart pointers
+# Collections Are Smart Pointers
 
 ## Description
 
@@ -73,7 +73,7 @@ implement `Deref<Target=Bar<T>>` where `Bar` is a dynamically sized type and
 Commonly, ordered collections will implement `Index` for `Range`s to provide
 slicing syntax. The target will be the borrowed view.
 
-## See also
+## See Also
 
 - [Deref polymorphism anti-pattern](../anti_patterns/deref.md).
 - [Documentation for `Deref` trait](https://doc.rust-lang.org/std/ops/trait.Deref.html).

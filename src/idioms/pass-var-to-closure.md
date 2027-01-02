@@ -1,4 +1,4 @@
-# Pass variables to closure
+# Pass Variables to Closure
 
 ## Description
 

@@ -1,4 +1,4 @@
-# `#[non_exhaustive]` and private fields for extensibility
+# `#[non_exhaustive]` and Private Fields for Extensibility
 
 ## Description
 
@@ -57,7 +57,7 @@ fn print_matched_variants(s: a::S) {
 }
 ```
 
-## Alternative: `Private fields` for structs
+## Alternative: `Private fields` for Structs
 
 `#[non_exhaustive]` only works across crate boundaries. Within a crate, the
 private field method may be used.
@@ -115,6 +115,6 @@ been better to expose this error at compile time. In fact, `#[non_exhaustive]`
 forces clients to handle the "Something else" case; there is rarely a sensible
 action to take in this scenario.
 
-## See also
+## See Also
 
 - [RFC introducing #[non_exhaustive] attribute for enums and structs](https://github.com/rust-lang/rfcs/blob/master/text/2008-non-exhaustive.md)

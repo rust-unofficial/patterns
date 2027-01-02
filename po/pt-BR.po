@@ -29,7 +29,7 @@ msgstr "expressões idiomáticas"
 
 #: src\SUMMARY.md:6
 #, fuzzy
-msgid "Use borrowed types for arguments"
+msgid "Use Borrowed Types for Arguments"
 msgstr "Use tipos emprestados para argumentos"
 
 #: src\SUMMARY.md:7
@@ -69,7 +69,7 @@ msgstr "Despacho dinâmico na pilha"
 
 #: src\SUMMARY.md:14 src\SUMMARY.md:40
 #, fuzzy
-msgid "Foreign function interface (FFI)"
+msgid "Foreign Function Interface (FFI)"
 msgstr "Interface de função externa (FFI)"
 
 #: src\SUMMARY.md:15
@@ -99,22 +99,22 @@ msgstr "Passar Variáveis para Encerramento"
 
 #: src\SUMMARY.md:20
 #, fuzzy
-msgid "Privacy For Extensibility"
+msgid "Privacy for Extensibility"
 msgstr "Privacidade para Extensibilidade"
 
 #: src\SUMMARY.md:21
 #, fuzzy
-msgid "Easy doc initialization"
+msgid "Easy Doc Initialization"
 msgstr "Fácil inicialização do documento"
 
 #: src\SUMMARY.md:22
 #, fuzzy
-msgid "Temporary mutability"
+msgid "Temporary Mutability"
 msgstr "Mutabilidade temporária"
 
 #: src\SUMMARY.md:23
 #, fuzzy
-msgid "Return consumed arg on error"
+msgid "Return Consumed Arg on Error"
 msgstr "Retorno arg consumido em caso de erro"
 
 #: src\SUMMARY.md:25
@@ -189,7 +189,7 @@ msgstr "Prefira caixas pequenas"
 
 #: src\SUMMARY.md:39
 #, fuzzy
-msgid "Contain unsafety in small modules"
+msgid "Contain Unsafety in Small Modules"
 msgstr "Contenha a insegurança em pequenos módulos"
 
 #: src\SUMMARY.md:41
@@ -209,7 +209,7 @@ msgstr "Antipadrões"
 
 #: src\SUMMARY.md:45
 #, fuzzy
-msgid "Clone to satisfy the borrow checker"
+msgid "Clone to Satisfy the Borrow Checker"
 msgstr "Clone para satisfazer o verificador de empréstimo"
 
 #: src\SUMMARY.md:46
@@ -229,7 +229,7 @@ msgstr "Programação Funcional"
 
 #: src\SUMMARY.md:50
 #, fuzzy
-msgid "Programming paradigms"
+msgid "Programming Paradigms"
 msgstr "Paradigmas de programação"
 
 #: src\SUMMARY.md:51
@@ -249,7 +249,7 @@ msgstr "Recursos adicionais"
 
 #: src\SUMMARY.md:55
 #, fuzzy
-msgid "Design principles"
+msgid "Design Principles"
 msgstr "Princípios de design"
 
 #: src\intro.md:1

@@ -1,6 +1,6 @@
-# Design principles
+# Design Principles
 
-## A brief overview over common design principles
+## A Brief Overview over Common Design Principles
 
 ---
 
@@ -22,7 +22,7 @@
 - [Dependency Inversion Principle (DIP)](https://en.wikipedia.org/wiki/Dependency_inversion_principle):
   One should "depend upon abstractions, [not] concretions."
 
-## [CRP (Composite Reuse Principle) or Composition over inheritance](https://en.wikipedia.org/wiki/Composition_over_inheritance)
+## [CRP (Composite Reuse Principle) or Composition over Inheritance](https://en.wikipedia.org/wiki/Composition_over_inheritance)
 
 “a the principle that classes should favor polymorphic behavior and code reuse
 by their composition (by containing instances of other classes that implement
@@ -34,7 +34,7 @@ Knoernschild, Kirk (2002). Java Design - Objects, UML, and Process
 "Every piece of knowledge must have a single, unambiguous, authoritative
 representation within a system"
 
-## [KISS principle](https://en.wikipedia.org/wiki/KISS_principle)
+## [KISS Principle](https://en.wikipedia.org/wiki/KISS_principle)
 
 most systems work best if they are kept simple rather than made complicated;
 therefore, simplicity should be a key goal in design, and unnecessary complexity
@@ -46,7 +46,7 @@ a given object should assume as little as possible about the structure or
 properties of anything else (including its subcomponents), in accordance with
 the principle of "information hiding"
 
-## [Design by contract (DbC)](https://en.wikipedia.org/wiki/Design_by_contract)
+## [Design by Contract (DbC)](https://en.wikipedia.org/wiki/Design_by_contract)
 
 software designers should define formal, precise and verifiable interface
 specifications for software components, which extend the ordinary definition of
@@ -65,7 +65,7 @@ unauthorized parties' direct access to them.
 will be permitted to produce side effects.” - Bertrand Meyer: Object-Oriented
 Software Construction
 
-## [Principle of least astonishment (POLA)](https://en.wikipedia.org/wiki/Principle_of_least_astonishment)
+## [Principle of Least Astonishment (POLA)](https://en.wikipedia.org/wiki/Principle_of_least_astonishment)
 
 a component of a system should behave in a way that most users will expect it to
 behave. The behavior should not astonish or surprise users
